@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "collection": "sunnimanzil",
+  "total": 486,
+  "categories": {
+    "arafa": 1,
+    "custom": 35,
+    "daily": 189,
+    "evening": 1,
+    "friday": 2,
+    "hajj-umrah": 29,
+    "morning": 2,
+    "mowlid": 22,
+    "quran": 122,
+    "ramadan": 10,
+    "swalath": 73
+  },
+  "files": [
+    "arafa.json",
+    "custom.json",
+    "daily.json",
+    "evening.json",
+    "friday.json",
+    "hajj-umrah.json",
+    "morning.json",
+    "mowlid.json",
+    "quran.json",
+    "ramadan.json",
+    "swalath.json"
+  ]
+}

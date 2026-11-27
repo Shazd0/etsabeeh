@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{userId}/vault/{docId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /rooms/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.keys().hasAll(['code', 'title', 'hostUid', 'total', 'active']);
+      allow update: if signedIn()
+        && (resource.data.hostUid == request.auth.uid
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['total']));
+      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+
+      match /members/{memberId} {
+        allow read: if signedIn();
+        allow create, update: if signedIn() && request.auth.uid == memberId;
+        allow delete: if signedIn()
+          && (request.auth.uid == memberId || get(/databases/$(database)/documents/rooms/$(code)).data.hostUid == request.auth.uid);
+      }
+    }
+
+    match /invites/{code} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.creatorUid == request.auth.uid;
+      allow update, delete: if signedIn()
+        && resource.data.creatorUid == request.auth.uid;
+    }
+  }
+}
